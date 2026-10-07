@@ -37,13 +37,15 @@
       linkLabel: "polykut.orionisx.com"
     },
     hrms: {
-      tag: "HR Tech · Multi-platform",
+      tag: "HR Tech · Internal · Multi-platform",
       title: "HRMS",
       lede: "A complete HR system spanning a staff-facing mobile app and PWA and a separate admin web dashboard, all backed by one API.",
       stats: [["3","client surfaces"],["React Native","staff app"],["React","admin dashboard"]],
       problem: "HR teams needed one system that worked for both staff — checking in, viewing HR info from a phone — and administrators managing staff records, approvals, and reporting from a desktop-grade dashboard, without duplicating logic across separate codebases.",
-      approach: "Built as three coordinated front ends — a React Native mobile app and a PWA for staff, and a React admin dashboard for HR teams — sharing one backend API for HR data, approvals, and records.",
-      stack: ["React Native","React","Node.js","PWA"]
+      approach: "Built as three coordinated front ends — a React Native mobile app and a PWA for staff, and a React admin dashboard for HR teams — sharing one backend API for HR data, approvals, and records. It isn't publicly deployed yet — it runs internally for the company — so the code is shared on GitHub instead of a live demo.",
+      stack: ["React Native","React","Node.js","PWA"],
+      link: "https://github.com/oluwarotimii/hrapps",
+      linkLabel: "GitHub repo"
     },
     dbwatcher: {
       tag: ".NET · Windows Service",
@@ -61,7 +63,9 @@
       stats: [["Custom","grading scale"],["Frappe","ERPNext base"],["Nigeria","education context"]],
       problem: "Frappe's education module ships with grading and term conventions that don't match how Nigerian schools actually grade and structure the academic year, so schools adopting it needed real customization, not just configuration.",
       approach: "Extended Frappe/ERPNext's education module to support Nigeria's grading scale and school-term conventions, adapting the existing framework rather than building a school system from scratch.",
-      stack: ["Frappe / ERPNext","Python","Grading Engine"]
+      stack: ["Frappe / ERPNext","Python","Grading Engine"],
+      link: "https://github.com/oluwarotimii/ngschoolapp",
+      linkLabel: "GitHub repo"
     },
     // aegis: {
     //   tag: "Go · Building now",
