@@ -113,7 +113,7 @@
   function lerp(a, b, t){ return a + (b - a) * t; }
 
   function drawHalftone(){
-    if(!canvas || !ctx) return;
+    if(!canvas || !ctx || canvas.hidden) return;
     var w = window.innerWidth;
     var h = window.innerHeight;
     var dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.5 : 2);
@@ -161,7 +161,7 @@
     ctx.restore();
   }
 
-  if(ctx){
+  if(ctx && !canvas.hidden){
     drawHalftone();
     window.addEventListener('resize', drawHalftone);
   }
