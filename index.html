@@ -1,280 +1,309 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oluwarotimi Adewumi</title>
 <meta name="description" content="Oluwarotimi Adewumi — full-stack engineer building marketplaces, payment rails, and the software behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<svg style="display:none" aria-hidden="true">
-  <symbol id="ph-arrow-right" viewBox="0 0 256 256"><line x1="48" y1="128" x2="208" y2="128"/><polyline points="144,72 208,128 144,184"/></symbol>
-  <symbol id="ph-arrow-up-right" viewBox="0 0 256 256"><line x1="64" y1="192" x2="192" y2="64"/><polyline points="88,64 192,64 192,168"/></symbol>
-  <symbol id="ph-x" viewBox="0 0 256 256"><line x1="64" y1="64" x2="192" y2="192"/><line x1="192" y1="64" x2="64" y2="192"/></symbol>
-  <symbol id="ph-envelope" viewBox="0 0 256 256"><rect x="32" y="56" width="192" height="144" rx="16"/><polyline points="40,72 128,144 216,72"/></symbol>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-hub" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M9.8 9.8 6.5 6.5m7.7 3.3 3.3-3.3m-10.6 7.7 3.3-3.3m3.3 3.3 3.3 3.3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-cable" viewBox="0 0 24 24"><path d="M4 7h5v4H4zm11 6h5v4h-5zM9 9h3v6h3"/><circle cx="8" cy="9" r="1"/><circle cx="16" cy="15" r="1"/></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><path d="M7 4v5a4 4 0 0 0 4 4h6M7 20v-5a4 4 0 0 1 4-4M14 10l3 3-3 3"/></symbol>
+  <symbol id="i-insights" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5m5 5V6m5 10v-8"/></symbol>
 </svg>
 
-<nav id="nav">
-  <div class="brand">Oluwarotimi<span>.</span></div>
-  <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="links" id="nav-links">
-    <a href="#work">Work</a>
-    <a href="#stack">Stack</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+<canvas id="halftone-bg" aria-hidden="true"></canvas>
 
-<div id="scroll-space">
-<div id="scroll-container">
-<main>
+<div class="page">
+  <header id="nav" class="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand">Oluwarotimi<span>.</span></a>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Full-stack engineer</div>
-      <h1 class="name">Oluwarotimi<br><em>Adewumi</em></h1>
-      <p class="tagline">I design and ship full-stack products — marketplaces, payment rails, and the software behind them.</p>
-      <div class="hero-meta">
-        <div><b>4+ yrs</b> shipping production software</div>
-        <div><b>Stack</b> — React · React Native · Node.js · Go · .NET</div>
+      <nav class="site-nav" id="nav-links" aria-label="Section navigation">
+        <a href="#overview" data-nav-section="overview">Overview</a>
+        <a href="#work" data-nav-section="work">Work</a>
+        <a href="#toolbox" data-nav-section="toolbox">Toolbox</a>
+        <a href="#interests" data-nav-section="interests">Interests</a>
+        <a href="#about" data-nav-section="about">About</a>
+        <a href="#contact" data-nav-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Say hello</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section id="work">
-    <svg class="wave-divider fill-bg-2" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,58 480,4 720,22 C960,40 1200,6 1440,26 L1440,60 L0,60 Z"/></svg>
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <span class="index label">01 — Selected Work</span>
-          <h2>Things I've built<br>and shipped.</h2>
+  <main>
+    <div class="container">
+
+      <section id="overview" class="hero">
+        <div class="hero-copy">
+          <span class="label accent">Full-stack engineer · Systems &amp; Payment Rails</span>
+          <h1>Oluwarotimi <span class="accent">Adewumi</span></h1>
+          <p class="lede">I design and ship full-stack products—marketplaces, payment rails, and unified data pipelines that bridge siloed systems.</p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">Explore selected work <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+            <a href="mailto:oluwarotimiadewumi@gmail.com" class="btn btn-outline"><svg class="icon"><use href="#i-mail"/></svg> Email me</a>
+          </div>
         </div>
-        <p>A mix of live products, collaborations, and just-for-me builds — from payment infrastructure with real users to a Go service still taking shape. Click a card for the full story.</p>
-      </div>
 
-      <div class="carousel-shell reveal">
-        <div class="carousel" id="carousel">
-
-          <article class="card status-live" data-project="conashop">
-            <div class="tag">● Live · Collab · PWA</div>
-            <h3>Conashop</h3>
-            <p class="desc">A PWA for Nigerian SMEs and kiosk stores to track stock, sales, and profit — no calculator required. Built the backend as part of a small team.</p>
-            <div class="stack-row">
-              <span class="pill">React</span>
-              <span class="pill">Supabase</span>
-              <span class="pill">PWA</span>
+        <article class="status-card reveal">
+          <div class="status-card-head">
+            <div>
+              <span class="label label-sm accent">Currently shipping</span>
+              <h2>Systems &amp; Payment Rails</h2>
             </div>
-            <div class="card-detail">
-              <div class="mini-stats">
-                <div class="mini-stat"><b>500+</b><span>shop owners</span></div>
-                <div class="mini-stat"><b>PWA</b><span>installs like an app</span></div>
+            <svg class="icon icon-lg accent" aria-hidden="true"><use href="#i-hub"/></svg>
+          </div>
+          <dl class="status-list">
+            <div>
+              <dt class="label label-sm muted">Primary Focus</dt>
+              <dd>Building in JS, TS &amp; PHP — virtual account reconciliation and bridging legacy systems for insights.</dd>
+            </div>
+            <div class="status-pair">
+              <div>
+                <dt class="label label-sm muted">Role</dt>
+                <dd>Engineer &amp; Instructor, Femtech IT</dd>
               </div>
-              <p class="detail-text">Real-time stock, automatic profit margins, and unit conversion — so a kiosk owner never needs a calculator.</p>
-            </div>
-            <div class="open-hint">View case study <svg class="icon"><use href="#ph-arrow-right"/></svg></div>
-          </article>
-
-          <article class="card status-live" data-project="polykut">
-            <div class="tag">● Live · AI</div>
-            <h3>Polykut</h3>
-            <p class="desc">AI document intelligence that turns invoices, receipts, and contracts into a searchable database — while preserving the originals.</p>
-            <div class="stack-row">
-              <span class="pill">Python</span>
-              <span class="pill">OCR / AI</span>
-              <span class="pill">Semantic Search</span>
-            </div>
-            <div class="card-detail">
-              <div class="mini-stats">
-                <div class="mini-stat"><b>11s</b><span>PDF → searchable</span></div>
-                <div class="mini-stat"><b>Local-first</b><span>encrypted bundles</span></div>
+              <div>
+                <dt class="label label-sm muted">Education</dt>
+                <dd>BSc Physics, Univ. of Ilorin</dd>
               </div>
-              <p class="detail-text">Every field becomes a plain-language query — private by default, stored in your own cloud.</p>
             </div>
-            <div class="open-hint">View case study <svg class="icon"><use href="#ph-arrow-right"/></svg></div>
-          </article>
+            <div class="availability">
+              <span class="label muted">Availability</span>
+              <span class="badge badge-secondary">Open to remote roles</span>
+            </div>
+          </dl>
+        </article>
+      </section>
 
-          <article class="card status-dev" data-project="termfees">
-            <div class="tag">● In Development · Fintech</div>
-            <h3>TermFees</h3>
-            <p class="desc">School-fees and multi-industry payment collection, with dedicated virtual accounts per payer and WhatsApp payment notifications.</p>
-            <div class="stack-row">
-              <span class="pill">Node.js/Express</span>
-              <span class="pill">Virtual Accounts</span>
-              <span class="pill">WhatsApp API</span>
-            </div>
-            <div class="card-detail">
-              <div class="mini-stats">
-                <div class="mini-stat"><b>1:1</b><span>virtual accounts per payer</span></div>
-                <div class="mini-stat"><b>WhatsApp</b><span>payment alerts</span></div>
-              </div>
-              <p class="detail-text">Dedicated virtual accounts mean incoming payments reconcile automatically — no manual bank checks.</p>
-            </div>
-            <div class="open-hint">View case study <svg class="icon"><use href="#ph-arrow-right"/></svg></div>
-          </article>
-
-          <article class="card status-live" data-project="hrms">
-            <div class="tag">● Built · HR Tech · Internal</div>
-            <h3>HRMS</h3>
-            <p class="desc">A multi-platform HR system — a React Native app and PWA for staff, a React admin dashboard for HR teams, and the backend tying it together.</p>
-            <div class="stack-row">
-              <span class="pill">React Native</span>
-              <span class="pill">React</span>
-              <span class="pill">Node.js</span>
-            </div>
-            <div class="card-detail">
-              <div class="mini-stats">
-                <div class="mini-stat"><b>3</b><span>client surfaces</span></div>
-                <div class="mini-stat"><b>Staff + Admin</b><span>separate apps, one API</span></div>
-              </div>
-              <p class="detail-text">Staff clock in from a phone or PWA; admins manage everything from a dedicated dashboard.</p>
-            </div>
-            <div class="open-hint">View case study <svg class="icon"><use href="#ph-arrow-right"/></svg></div>
-          </article>
-
-          <article class="card status-live" data-project="dbwatcher">
-            <div class="tag">● Built · Monitoring</div>
-            <h3>DB Watcher</h3>
-            <p class="desc">A Windows service that watches database availability around the clock and reports status back to a remote server.</p>
-            <div class="stack-row">
-              <span class="pill">.NET</span>
-              <span class="pill">Windows Service</span>
-              <span class="pill">Monitoring</span>
-            </div>
-            <div class="card-detail">
-              <div class="mini-stats">
-                <div class="mini-stat"><b>24/7</b><span>availability checks</span></div>
-                <div class="mini-stat"><b>Remote</b><span>status reporting</span></div>
-              </div>
-              <p class="detail-text">Runs independently of the main application, so an outage surfaces immediately instead of being noticed secondhand.</p>
-            </div>
-            <div class="open-hint">View case study <svg class="icon"><use href="#ph-arrow-right"/></svg></div>
-          </article>
-
-          <article class="card status-live" data-project="frappeschool">
-            <div class="tag">● Built · EdTech</div>
-            <h3>Frappe School App</h3>
-            <p class="desc">A Frappe/ERPNext-based school management app, customized for Nigeria's education system — grading scale and all.</p>
-            <div class="stack-row">
-              <span class="pill">Frappe / ERPNext</span>
-              <span class="pill">Python</span>
-              <span class="pill">Grading Engine</span>
-            </div>
-            <div class="card-detail">
-              <div class="mini-stats">
-                <div class="mini-stat"><b>Custom</b><span>grading scale</span></div>
-                <div class="mini-stat"><b>Frappe</b><span>ERPNext base</span></div>
-              </div>
-              <p class="detail-text">Adapts Frappe's education module to Nigerian grading and school-term conventions out of the box.</p>
-            </div>
-            <div class="open-hint">View case study <svg class="icon"><use href="#ph-arrow-right"/></svg></div>
-          </article>
-
-          <!-- <article class="card status-dev" data-project="aegis">
-            <div class="tag">● Building now · Go</div>
-            <h3>Aegis Pipeline</h3>
-            <p class="desc">A concurrent Go service for document ingestion — queued OCR jobs, automatic retries, and a clean API in front of it. My deep dive into Go.</p>
-            <div class="stack-row">
-              <span class="pill">Go</span>
-              <span class="pill">Worker Queues</span>
-              <span class="pill">gRPC / REST</span>
-            </div>
-            <div class="card-detail">
-              <div class="mini-stats">
-                <div class="mini-stat"><b>Go</b><span>first production service</span></div>
-                <div class="mini-stat"><b>Queues</b><span>+ retry logic</span></div>
-              </div>
-              <p class="detail-text">A concurrent OCR job queue with automatic retries — my deep dive into Go beyond a typical CRUD API.</p>
-            </div>
-            <div class="open-hint">View case study <svg class="icon"><use href="#ph-arrow-right"/></svg></div>
-          </article> -->
-
+      <section id="work" class="section">
+        <div class="section-head">
+          <div>
+            <span class="label accent">Selected Work</span>
+            <h2>Things I’ve built and shipped.</h2>
+          </div>
+          <span class="label muted">Click a chart slice to filter by domain</span>
         </div>
-      </div>
-      <p class="swipe-hint">&larr; swipe &rarr;</p>
-    </div>
-  </section>
 
-  <section id="stack">
-    <svg class="wave-divider fill-bg" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 C240,4 480,52 720,30 C960,8 1200,44 1440,20 L1440,60 L0,60 Z"/></svg>
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <span class="index label">02 — Toolbox</span>
-          <h2>What I build with.</h2>
+        <div class="work-grid">
+          <div class="donut-card reveal">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 220 220" class="donut" role="img" aria-label="Projects by engineering domain">
+                <circle cx="110" cy="110" r="82" class="donut-track"></circle>
+                <circle cx="110" cy="110" r="82" class="donut-segment" stroke="#B4F72E" stroke-dasharray="165 515.22" stroke-dashoffset="0" data-domain="fintech" data-count="2" data-label="Fintech &amp; Rails" tabindex="0" role="button" aria-label="Filter by Fintech &amp; Rails, 2 projects"></circle>
+                <circle cx="110" cy="110" r="82" class="donut-segment" stroke="#E8B8D8" stroke-dasharray="165 515.22" stroke-dashoffset="-171.7" data-domain="systems" data-count="2" data-label="Systems &amp; HR" tabindex="0" role="button" aria-label="Filter by Systems &amp; HR, 2 projects"></circle>
+                <circle cx="110" cy="110" r="82" class="donut-segment" stroke="#9AD43B" stroke-dasharray="80 515.22" stroke-dashoffset="-343.4" data-domain="ai" data-count="1" data-label="AI &amp; OCR" tabindex="0" role="button" aria-label="Filter by AI &amp; OCR, 1 project"></circle>
+                <circle cx="110" cy="110" r="82" class="donut-segment" stroke="#8C7E87" stroke-dasharray="80 515.22" stroke-dashoffset="-429.3" data-domain="edtech" data-count="1" data-label="EdTech &amp; ERP" tabindex="0" role="button" aria-label="Filter by EdTech &amp; ERP, 1 project"></circle>
+              </svg>
+              <div class="donut-center">
+                <span id="donut-count" class="donut-count">6</span>
+                <span id="donut-label" class="label label-sm accent">Projects</span>
+              </div>
+            </div>
+
+            <div class="legend">
+              <button type="button" class="legend-btn is-active" data-domain-btn="all"><span>All Domains</span><span>6</span></button>
+              <button type="button" class="legend-btn" data-domain-btn="fintech"><span><i class="dot" style="--dot:#B4F72E"></i>Fintech &amp; Rails</span><span>33%</span></button>
+              <button type="button" class="legend-btn" data-domain-btn="systems"><span><i class="dot" style="--dot:#E8B8D8"></i>Systems &amp; HR</span><span>33%</span></button>
+              <button type="button" class="legend-btn" data-domain-btn="ai"><span><i class="dot" style="--dot:#9AD43B"></i>AI &amp; OCR</span><span>17%</span></button>
+              <button type="button" class="legend-btn" data-domain-btn="edtech"><span><i class="dot" style="--dot:#8C7E87"></i>EdTech &amp; ERP</span><span>17%</span></button>
+            </div>
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card project-card-wide reveal" data-domain-card="fintech" data-project="termfees" role="button" tabindex="0">
+              <div>
+                <span class="label label-sm accent">In Development · Fintech · Flagship</span>
+                <h3>TermFees</h3>
+                <p>1:1 virtual accounts per payer with automated WhatsApp payment alerts and zero manual bank checks.</p>
+              </div>
+              <svg class="icon icon-lg accent" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </article>
+
+            <article class="project-card reveal" data-domain-card="ai" data-project="polykut" role="button" tabindex="0">
+              <div>
+                <span class="label label-sm accent">Live · AI / OCR</span>
+                <h3>Polykut</h3>
+                <p>Turns invoices, receipts, and contracts into a semantically searchable database.</p>
+              </div>
+              <span class="label label-sm muted">Python · Semantic Search</span>
+            </article>
+
+            <article class="project-card reveal" data-domain-card="fintech" data-project="conashop" role="button" tabindex="0">
+              <div>
+                <span class="label label-sm accent">Live · Collab · PWA</span>
+                <h3>Conashop</h3>
+                <p>Offline-first PWA for Nigerian SMEs to track stock, sales, and profit.</p>
+              </div>
+              <span class="label label-sm muted">React · Supabase · PWA</span>
+            </article>
+
+            <article class="project-card reveal" data-domain-card="systems" data-project="hrms" role="button" tabindex="0">
+              <div>
+                <span class="label label-sm tertiary">Built · HR Tech</span>
+                <h3>HRMS</h3>
+                <p>React Native staff app, PWA, and React admin dashboard on one Node.js backend.</p>
+              </div>
+              <span class="label label-sm muted">React Native · Node.js</span>
+            </article>
+
+            <article class="project-card reveal" data-domain-card="systems" data-project="dbwatcher" role="button" tabindex="0">
+              <div>
+                <span class="label label-sm tertiary">Built · Monitoring</span>
+                <h3>DB Watcher</h3>
+                <p>Windows service watching database uptime 24/7 and streaming status remotely.</p>
+              </div>
+              <span class="label label-sm muted">.NET · Windows Service</span>
+            </article>
+
+            <article class="project-card project-card-compact project-card-wide reveal" data-domain-card="edtech" data-project="frappeschool" role="button" tabindex="0">
+              <div class="compact-copy">
+                <span class="label label-sm muted">EdTech · ERPNext</span>
+                <h3>Frappe School App</h3>
+                <span class="muted">— Customized for Nigeria’s grading scale and term workflows.</span>
+              </div>
+              <svg class="icon accent" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </article>
+          </div>
         </div>
-        <p>Core stack on the left of the list, exploratory work on the right.</p>
-      </div>
-      <div class="stack-cloud reveal">
-        <span class="pill">React</span>
-        <span class="pill">React Native</span>
-        <span class="pill">TypeScript</span>
-        <span class="pill">Node.js</span>
-        <span class="pill">Express</span>
-        <span class="pill">PostgreSQL</span>
-        <span class="pill">MySQL</span>
-        <span class="pill">Go</span>
-        <span class="pill">Frappe / ERPNext</span>
-        <span class="pill">Docker</span>
-        <span class="pill">Payments &amp; Virtual Accounts</span>
-        <span class="pill">AI / OCR Pipelines</span>
-        <span class="pill">REST &amp; gRPC APIs</span>
-        <span class="pill">.NET</span>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section id="about">
-    <svg class="wave-divider fill-bg-2" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,54 480,10 720,28 C960,46 1200,12 1440,32 L1440,60 L0,60 Z"/></svg>
-    <div class="wrap">
-      <div class="section-head reveal">
+      <section id="toolbox" class="section">
+        <div class="section-head">
+          <div>
+            <span class="label accent">Toolbox</span>
+            <h2>What I build with.</h2>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="panel reveal">
+            <div class="panel-head">
+              <h3>Frontend &amp; Mobile</h3>
+              <span class="label label-sm accent">Daily Driver</span>
+            </div>
+            <div class="chips">
+              <span class="chip">React</span>
+              <span class="chip">React Native</span>
+              <span class="chip">TypeScript</span>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-head">
+              <h3>Backend &amp; Rails</h3>
+              <span class="label label-sm accent">Production</span>
+            </div>
+            <div class="chips">
+              <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">PHP</span>
+              <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Virtual Accounts</span>
+              <span class="chip">REST &amp; gRPC</span><span class="chip">.NET</span>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-head">
+              <h3>Systems &amp; Exploring</h3>
+              <span class="label label-sm tertiary">Active Focus</span>
+            </div>
+            <div class="chips">
+              <span class="chip chip-focus">Go</span><span class="chip">AI / OCR Pipelines</span>
+              <span class="chip">Docker</span><span class="chip">Frappe / ERPNext</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="interests" class="section">
+        <div class="section-intro">
+          <span class="label accent">Interests &amp; Engineering Focus</span>
+          <h2>Bringing siloed &amp; legacy systems together.</h2>
+          <p class="lede">Beyond shipping new apps, I’m actively interested in connecting isolated databases, legacy ERPs, and fragmented operational tools into unified pipelines for better data aggregation and real-time insights.</p>
+        </div>
+
+        <div class="three-col">
+          <article class="panel panel-feature reveal">
+            <svg class="icon icon-xl accent" aria-hidden="true"><use href="#i-cable"/></svg>
+            <h3>Legacy-to-Modern Bridges</h3>
+            <p>Wrapping on-prem SQL, .NET services, and ERPNext instances with resilient sync adapters so historical data flows cleanly without risky rewrites.</p>
+          </article>
+
+          <article class="panel panel-feature reveal">
+            <svg class="icon icon-xl tertiary" aria-hidden="true"><use href="#i-merge"/></svg>
+            <h3>Cross-System Aggregation</h3>
+            <p>Normalizing payment webhooks, OCR-extracted receipts, and operational logs into a single source of truth for finance and ops teams.</p>
+          </article>
+
+          <article class="panel panel-feature reveal">
+            <svg class="icon icon-xl accent" aria-hidden="true"><use href="#i-insights"/></svg>
+            <h3>Actionable Insight Layers</h3>
+            <p>Building fast Go &amp; TypeScript query services that turn scattered records into clear reconciliation metrics and uptime visibility.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="section about">
         <div>
-          <span class="index label">03 — About</span>
+          <span class="label accent">About</span>
           <h2>A bit of background.</h2>
+          <p>I’m a full-stack engineer building software that real people rely on—from marketplace apps to payment infrastructure. I also teach software engineering part-time at Femtech IT.</p>
+          <p>Right now that means shipping production systems, building deeper fluency in Go, and getting comfortable further down the stack—while looking for a full-time remote engineering role where I can keep doing that.</p>
         </div>
-      </div>
-      <div class="about-grid reveal">
-        <div>
-          <p>I'm a full-stack engineer, with four-plus years building software that real people use — from marketplace apps to payment infrastructure. I also teach software part-time at Femtech IT.</p>
-          <p>Right now that means shipping, learning Go, and getting comfortable further down the stack — and looking for a full-time engineering role where I can keep doing that.</p>
-        </div>
-        <div class="about-facts">
-          <!-- <div class="fact"><span>Based</span><span>Nigeria</span></div> -->
-          <div class="fact"><span>Role</span><span>Full-stack engineer &amp; instructor, Femtech IT</span></div>
-          <div class="fact"><span>Education</span><span>BSc Physics, University of Ilorin</span></div>
-          <div class="fact"><span>Currently</span><span>Building in Go, open to remote roles</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <footer id="contact">
-    <svg class="wave-divider fill-bg" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,24 C240,50 480,8 720,26 C960,44 1200,10 1440,30 L1440,60 L0,60 Z"/></svg>
-    <div class="wrap">
-      <div class="reveal">
-        <span class="index label">04 — Contact</span>
-        <h2 class="contact-head">Let's build<br>something. <a href="mailto:oluwarotimiadewumi@gmail.com">Say hello →</a></h2>
-      </div>
-      <div class="foot-row">
-        <span>© 2026 Oluwarotimi Adewumi</span>
-        <div class="foot-links">
-          <a href="mailto:oluwarotimiadewumi@gmail.com"><svg class="icon"><use href="#ph-envelope"/></svg> Email</a>
-          <a href="https://github.com/oluwarotimii" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#ph-arrow-up-right"/></svg></a>
-          <a href="https://www.linkedin.com/in/oluwarotimi-adewumi-999968393/" target="_blank" rel="noopener">LinkedIn <svg class="icon"><use href="#ph-arrow-up-right"/></svg></a>
+        <dl class="facts reveal">
+          <div><dt class="label label-sm muted">Role</dt><dd>Full-stack engineer &amp; Instructor, Femtech IT</dd></div>
+          <div><dt class="label label-sm muted">Education</dt><dd>BSc Physics, University of Ilorin</dd></div>
+          <div><dt class="label label-sm muted">Currently</dt><dd class="accent">Building in JS, TS &amp; PHP · Open to remote roles</dd></div>
+        </dl>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div>
+          <span class="label accent">Contact</span>
+          <h2>Let’s build something.</h2>
+          <p class="lede">Available for full-time remote engineering roles, payment rails, and legacy data integration work.</p>
         </div>
-      </div>
+        <div class="contact-actions">
+          <a href="mailto:oluwarotimiadewumi@gmail.com" class="btn btn-primary btn-lg">Say hello <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          <div class="social-links">
+            <a href="mailto:oluwarotimiadewumi@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> Email</a>
+            <a href="https://github.com/oluwarotimii" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+            <a href="https://www.linkedin.com/in/oluwarotimi-adewumi-999968393/" target="_blank" rel="noopener">LinkedIn <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="label label-sm muted">© 2026 Oluwarotimi Adewumi · Systems, Payment Rails &amp; Halftone Heat-Map</span>
+      <a href="#overview" class="back-top">Back to top <svg class="icon"><use href="#i-arrow-up"/></svg></a>
     </div>
   </footer>
-
-</main>
-</div>
 </div>
 
-<div id="overlay">
-  <button class="overlay-close" id="overlay-close" aria-label="Close"><svg class="icon"><use href="#ph-x"/></svg></button>
+<div id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+  <button class="overlay-close" id="overlay-close" type="button" aria-label="Close case study"><svg class="icon"><use href="#i-close"/></svg></button>
   <div class="overlay-inner" id="overlay-content"></div>
 </div>
 
