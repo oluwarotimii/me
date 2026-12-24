@@ -167,9 +167,9 @@
 
   function drawHalftone(time){
     if(!canvas || !ctx) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = window.innerWidth;
     var h = window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.5 : 2);
     if(canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)){
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -190,7 +190,8 @@
     var c1 = [lerp(stA.c1[0], stB.c1[0], frac), lerp(stA.c1[1], stB.c1[1], frac), lerp(stA.c1[2], stB.c1[2], frac)];
     var c2 = [lerp(stA.c2[0], stB.c2[0], frac), lerp(stA.c2[1], stB.c2[1], frac), lerp(stA.c2[2], stB.c2[2], frac)];
 
-    var cols = 42, rows = 24;
+    var cols = w < 640 ? 24 : (w < 1024 ? 34 : 42);
+    var rows = w < 640 ? 18 : 24;
     var cellW = w / cols, cellH = h / rows;
     var cursorRadius = 175;
     var maxRadius = Math.min(cellW, cellH) * 0.36;
@@ -245,67 +246,134 @@
     ctx.restore();
   }
 
+  var frame = null;
+  var lastFrame = 0;
+  var canvasPaused = false;
+  function tick(ts){
+    if(ts - lastFrame >= 33){
+      drawHalftone(ts * 0.001);
+      lastFrame = ts;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function startCanvas(){
+    if(ctx && !reduced && !canvasPaused && !document.hidden && frame === null){
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function stopCanvas(){
+    if(frame !== null){ cancelAnimationFrame(frame); frame = null; }
+  }
   if(ctx){
     if(reduced){
       drawHalftone(0);
       window.addEventListener('resize', function(){ drawHalftone(0); });
     } else {
-      var frame = null;
-      function tick(ts){
-        drawHalftone(ts * 0.001);
-        frame = requestAnimationFrame(tick);
-      }
-      frame = requestAnimationFrame(tick);
+      startCanvas();
       document.addEventListener('visibilitychange', function(){
-        if(document.hidden && frame !== null){ cancelAnimationFrame(frame); frame = null; }
-        else if(!document.hidden && frame === null){ frame = requestAnimationFrame(tick); }
+        if(document.hidden) stopCanvas(); else startCanvas();
       });
     }
   }
 
-  /* ---------- interactive donut filtering ---------- */
-  var segments = document.querySelectorAll('.donut-segment');
-  var legendBtns = document.querySelectorAll('.legend-btn');
-  var projectCards = document.querySelectorAll('.project-card');
+  /* ---------- data-driven donut & domain filter ---------- */
+  var DOMAINS = [
+    { id: 'fintech', label: 'Fintech & Rails', color: '#B4F72E' },
+    { id: 'systems', label: 'Systems & HR', color: '#E8B8D8' },
+    { id: 'ai', label: 'AI & OCR', color: '#9AD43B' },
+    { id: 'edtech', label: 'EdTech & ERP', color: '#8C7E87' }
+  ];
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var radius = 82;
+  var circumference = 2 * Math.PI * radius;
+  var gap = 6.7;
+  var projectCards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
+  var donutSegments = document.getElementById('donut-segments');
+  var donutLegend = document.getElementById('donut-legend');
   var donutCount = document.getElementById('donut-count');
   var donutLabel = document.getElementById('donut-label');
 
-  function applyDomainFilter(domain, countText, labelText){
-    if(donutCount) donutCount.textContent = countText;
-    if(donutLabel) donutLabel.textContent = labelText;
+  var counts = {};
+  projectCards.forEach(function(card){
+    var d = card.getAttribute('data-domain-card');
+    counts[d] = (counts[d] || 0) + 1;
+  });
+  var total = projectCards.length;
+  var cumulative = 0;
+  var segments = [];
+  var legendBtns = [];
+
+  function createLegendBtn(domain, label, value, iconHtml){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'legend-btn';
+    btn.setAttribute('data-domain-btn', domain);
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<span>' + iconHtml + label + '</span><span>' + value + '</span>';
+    donutLegend.appendChild(btn);
+    legendBtns.push(btn);
+    return btn;
+  }
+
+  if(donutSegments && donutLegend){
+    createLegendBtn('all', 'All Domains', total, '<svg class="icon icon-sm"><use href="#i-layers"/></svg>');
+    DOMAINS.forEach(function(d){
+      var count = counts[d.id] || 0;
+      if(!count) return;
+      var seg = document.createElementNS(SVG_NS, 'circle');
+      var length = (count / total) * circumference - gap;
+      seg.setAttribute('cx', '110');
+      seg.setAttribute('cy', '110');
+      seg.setAttribute('r', String(radius));
+      seg.setAttribute('class', 'donut-segment');
+      seg.setAttribute('stroke', d.color);
+      seg.setAttribute('stroke-dasharray', length.toFixed(2) + ' ' + circumference.toFixed(2));
+      seg.setAttribute('stroke-dashoffset', (-(cumulative / total) * circumference).toFixed(2));
+      seg.setAttribute('data-domain', d.id);
+      seg.setAttribute('tabindex', '0');
+      seg.setAttribute('role', 'button');
+      seg.setAttribute('aria-pressed', 'false');
+      seg.setAttribute('aria-label', 'Filter by ' + d.label + ', ' + count + (count === 1 ? ' project' : ' projects'));
+      donutSegments.appendChild(seg);
+      segments.push(seg);
+      cumulative += count;
+      createLegendBtn(d.id, d.label, Math.round(count / total * 100) + '%', '<i class="dot" style="--dot:' + d.color + '"></i>');
+    });
+  }
+
+  function applyDomainFilter(domain){
+    var domainMeta = DOMAINS.filter(function(d){ return d.id === domain; })[0];
+    var count = domain === 'all' ? total : (counts[domain] || 0);
+    if(donutCount) donutCount.textContent = String(count);
+    if(donutLabel) donutLabel.textContent = domain === 'all' ? 'Projects' : domainMeta.label;
 
     segments.forEach(function(seg){
       var match = domain === 'all' || seg.getAttribute('data-domain') === domain;
       seg.classList.toggle('is-dim', !match);
       seg.classList.toggle('is-selected', domain !== 'all' && match);
+      seg.setAttribute('aria-pressed', domain === 'all' ? 'false' : String(match));
     });
     legendBtns.forEach(function(btn){
-      btn.classList.toggle('is-active', btn.getAttribute('data-domain-btn') === domain);
+      var active = btn.getAttribute('data-domain-btn') === domain;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
     projectCards.forEach(function(card){
-      card.classList.toggle('is-dim', domain !== 'all' && card.getAttribute('data-domain-card') !== domain);
+      var show = domain === 'all' || card.getAttribute('data-domain-card') === domain;
+      card.hidden = !show;
+      if(show) card.classList.add('in');
     });
   }
+  applyDomainFilter('all');
 
-  function filterFromSegment(seg){
-    applyDomainFilter(seg.getAttribute('data-domain'), seg.getAttribute('data-count'), seg.getAttribute('data-label'));
-  }
   segments.forEach(function(seg){
-    seg.addEventListener('click', function(){ filterFromSegment(seg); });
+    seg.addEventListener('click', function(){ applyDomainFilter(seg.getAttribute('data-domain')); });
     seg.addEventListener('keydown', function(e){
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); filterFromSegment(seg); }
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); applyDomainFilter(seg.getAttribute('data-domain')); }
     });
   });
   legendBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var d = btn.getAttribute('data-domain-btn');
-      if(d === 'all'){
-        applyDomainFilter('all', '6', 'Projects');
-      } else {
-        var seg = document.querySelector('.donut-segment[data-domain="' + d + '"]');
-        if(seg) filterFromSegment(seg);
-      }
-    });
+    btn.addEventListener('click', function(){ applyDomainFilter(btn.getAttribute('data-domain-btn')); });
   });
 
   /* ---------- case study overlay ---------- */
@@ -337,29 +405,40 @@
     return true;
   }
 
-  function openOverlay(key, originEl){
+  var pageEl = document.querySelector('.page');
+
+  function focusableInOverlay(){
+    return Array.prototype.slice.call(overlay.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+  }
+  function openOverlay(key){
     if(!renderProject(key)) return;
     lastFocused = document.activeElement;
     overlay.classList.add('open');
     overlayContent.scrollTop = 0;
     document.body.style.overflow = 'hidden';
+    if(pageEl) pageEl.inert = true;
+    canvasPaused = true;
+    stopCanvas();
     overlayClose.focus();
   }
   function closeOverlay(){
     if(!overlay.classList.contains('open')) return;
     overlay.classList.remove('open');
     document.body.style.overflow = '';
+    if(pageEl) pageEl.inert = false;
+    canvasPaused = false;
+    startCanvas();
     if(lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
   document.querySelectorAll('.project-card').forEach(function(card){
     card.addEventListener('click', function(){
-      openOverlay(card.getAttribute('data-project'), card);
+      openOverlay(card.getAttribute('data-project'));
     });
     card.addEventListener('keydown', function(e){
       if(e.key === 'Enter' || e.key === ' '){
         e.preventDefault();
-        openOverlay(card.getAttribute('data-project'), card);
+        openOverlay(card.getAttribute('data-project'));
       }
     });
   });
@@ -368,7 +447,15 @@
     if(e.target === overlay) closeOverlay();
   });
   window.addEventListener('keydown', function(e){
+    if(!overlay.classList.contains('open')) return;
     if(e.key === 'Escape') closeOverlay();
+    if(e.key === 'Tab'){
+      var items = focusableInOverlay();
+      if(!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
   });
 
   /* ---------- mobile nav & in-page links ---------- */

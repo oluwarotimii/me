@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
 :root{
   --bg: #171015;
   --on-bg: #F3EFF2;
@@ -57,8 +55,10 @@ button{ font: inherit; }
   flex: none;
   vertical-align: middle;
 }
+.icon-sm{ font-size: 16px; }
 .icon-lg{ font-size: 28px; }
 .icon-xl{ font-size: 32px; }
+:focus-visible{ outline: 2px solid var(--primary); outline-offset: 3px; }
 
 .accent{ color: var(--primary); }
 .tertiary{ color: var(--tertiary); }
@@ -278,6 +278,8 @@ h1{
   gap: 8px;
 }
 .section-head .label:not(.accent){ font-size: 12px; line-height: 16px; }
+.hint-with-icon{ display: inline-flex; align-items: center; gap: 8px; }
+.hint-with-icon .icon{ color: var(--primary); }
 h2{
   font-size: clamp(28px, 4vw, 44px);
   line-height: 1.1;
@@ -306,7 +308,7 @@ h2{
   transition: stroke-width 150ms ease-out, opacity 150ms ease-out;
 }
 .donut-segment:hover,
-.donut-segment:focus-visible{ stroke-width: 22; outline: none; }
+.donut-segment:focus-visible{ stroke-width: 22; }
 .donut-segment.is-dim{ opacity: 0.28; }
 .donut-segment.is-selected{ stroke-width: 22; }
 .donut-center{
@@ -344,6 +346,7 @@ h2{
   transition: background .15s ease-out, color .15s ease-out;
 }
 .legend-btn > span:first-child{ display: inline-flex; align-items: center; gap: 8px; }
+.legend-btn .icon{ color: currentColor; }
 .legend-btn > span:last-child{ font-variant-numeric: tabular-nums; }
 .legend-btn:hover{ background: var(--surface); }
 .legend-btn.is-active{ background: var(--surface); color: var(--primary); }
@@ -360,8 +363,7 @@ h2{
   transition: opacity .25s ease-out, border-color .15s ease-out, background .15s ease-out;
 }
 .project-card:hover,
-.project-card:focus-visible{ border-color: var(--primary); outline: none; }
-.project-card.is-dim{ opacity: 0.32; }
+.project-card:focus-visible{ border-color: var(--primary); }
 .project-card h3{ font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.2px; margin: 4px 0; }
 .project-card p{ color: var(--muted); }
 .project-card .label:not(.muted){ display: block; }

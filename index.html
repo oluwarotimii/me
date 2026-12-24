@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oluwarotimi Adewumi</title>
 <meta name="description" content="Oluwarotimi Adewumi — full-stack engineer building marketplaces, payment rails, and the software behind them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oluwarotimi Adewumi — Full-stack engineer">
+<meta property="og:description" content="Building marketplaces, payment rails, and unified data pipelines that bridge siloed systems.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,6 +27,9 @@
   <symbol id="i-cable" viewBox="0 0 24 24"><path d="M4 7h5v4H4zm11 6h5v4h-5zM9 9h3v6h3"/><circle cx="8" cy="9" r="1"/><circle cx="16" cy="15" r="1"/></symbol>
   <symbol id="i-merge" viewBox="0 0 24 24"><path d="M7 4v5a4 4 0 0 0 4 4h6M7 20v-5a4 4 0 0 1 4-4M14 10l3 3-3 3"/></symbol>
   <symbol id="i-insights" viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5m5 5V6m5 10v-8"/></symbol>
+  <symbol id="i-description" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 17h5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
 </svg>
 
 <canvas id="halftone-bg" aria-hidden="true"></canvas>
@@ -59,7 +67,9 @@
           <p class="lede">I design and ship full-stack products—marketplaces, payment rails, and unified data pipelines that bridge siloed systems.</p>
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary">Explore selected work <svg class="icon"><use href="#i-arrow-right"/></svg></a>
-            <a href="mailto:oluwarotimiadewumi@gmail.com" class="btn btn-outline"><svg class="icon"><use href="#i-mail"/></svg> Email me</a>
+            <a href="https://drive.google.com/file/d/1XeK1Z3MHflJkoBzn9X8DOLEs-Xb3Nf45/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg class="icon"><use href="#i-description"/></svg> Download CV
+            </a>
           </div>
         </div>
 
@@ -100,32 +110,23 @@
             <span class="label accent">Selected Work</span>
             <h2>Things I’ve built and shipped.</h2>
           </div>
-          <span class="label muted">Click a chart slice to filter by domain</span>
+          <span class="label muted hint-with-icon"><svg class="icon"><use href="#i-filter"/></svg> Click a chart slice to filter by domain</span>
         </div>
 
         <div class="work-grid">
           <div class="donut-card reveal">
             <div class="donut-wrap">
-              <svg viewBox="0 0 220 220" class="donut" role="img" aria-label="Projects by engineering domain">
+              <svg id="donut" viewBox="0 0 220 220" class="donut" role="img" aria-label="Projects by engineering domain">
                 <circle cx="110" cy="110" r="82" class="donut-track"></circle>
-                <circle cx="110" cy="110" r="82" class="donut-segment" stroke="#B4F72E" stroke-dasharray="165 515.22" stroke-dashoffset="0" data-domain="fintech" data-count="2" data-label="Fintech &amp; Rails" tabindex="0" role="button" aria-label="Filter by Fintech &amp; Rails, 2 projects"></circle>
-                <circle cx="110" cy="110" r="82" class="donut-segment" stroke="#E8B8D8" stroke-dasharray="165 515.22" stroke-dashoffset="-171.7" data-domain="systems" data-count="2" data-label="Systems &amp; HR" tabindex="0" role="button" aria-label="Filter by Systems &amp; HR, 2 projects"></circle>
-                <circle cx="110" cy="110" r="82" class="donut-segment" stroke="#9AD43B" stroke-dasharray="80 515.22" stroke-dashoffset="-343.4" data-domain="ai" data-count="1" data-label="AI &amp; OCR" tabindex="0" role="button" aria-label="Filter by AI &amp; OCR, 1 project"></circle>
-                <circle cx="110" cy="110" r="82" class="donut-segment" stroke="#8C7E87" stroke-dasharray="80 515.22" stroke-dashoffset="-429.3" data-domain="edtech" data-count="1" data-label="EdTech &amp; ERP" tabindex="0" role="button" aria-label="Filter by EdTech &amp; ERP, 1 project"></circle>
+                <g id="donut-segments"></g>
               </svg>
-              <div class="donut-center">
+              <div class="donut-center" aria-live="polite">
                 <span id="donut-count" class="donut-count">6</span>
                 <span id="donut-label" class="label label-sm accent">Projects</span>
               </div>
             </div>
 
-            <div class="legend">
-              <button type="button" class="legend-btn is-active" data-domain-btn="all"><span>All Domains</span><span>6</span></button>
-              <button type="button" class="legend-btn" data-domain-btn="fintech"><span><i class="dot" style="--dot:#B4F72E"></i>Fintech &amp; Rails</span><span>33%</span></button>
-              <button type="button" class="legend-btn" data-domain-btn="systems"><span><i class="dot" style="--dot:#E8B8D8"></i>Systems &amp; HR</span><span>33%</span></button>
-              <button type="button" class="legend-btn" data-domain-btn="ai"><span><i class="dot" style="--dot:#9AD43B"></i>AI &amp; OCR</span><span>17%</span></button>
-              <button type="button" class="legend-btn" data-domain-btn="edtech"><span><i class="dot" style="--dot:#8C7E87"></i>EdTech &amp; ERP</span><span>17%</span></button>
-            </div>
+            <div id="donut-legend" class="legend"></div>
           </div>
 
           <div class="project-grid">
@@ -282,7 +283,12 @@
           <p class="lede">Available for full-time remote engineering roles, payment rails, and legacy data integration work.</p>
         </div>
         <div class="contact-actions">
-          <a href="mailto:oluwarotimiadewumi@gmail.com" class="btn btn-primary btn-lg">Say hello <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          <div class="hero-actions">
+            <a href="mailto:oluwarotimiadewumi@gmail.com" class="btn btn-primary btn-lg">Say hello <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+            <a href="https://drive.google.com/file/d/1XeK1Z3MHflJkoBzn9X8DOLEs-Xb3Nf45/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg class="icon"><use href="#i-description"/></svg> Download CV
+            </a>
+          </div>
           <div class="social-links">
             <a href="mailto:oluwarotimiadewumi@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> Email</a>
             <a href="https://github.com/oluwarotimii" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
