@@ -95,10 +95,7 @@
   }
   updateActiveNav(activeId);
 
-  var scrollProgress = 0;
   function onScroll(){
-    var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    scrollProgress = Math.max(0, Math.min(1, (window.scrollY || 0) / maxScroll));
     var offset = (window.scrollY || 0) + 180;
     var current = sections.length ? sections[0].id : 'overview';
     sections.forEach(function(sec){
@@ -109,63 +106,13 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- full-viewport halftone heat-map background ---------- */
+  /* ---------- static halftone heat-map background ---------- */
   var canvas = document.getElementById('halftone-bg');
   var ctx = canvas ? canvas.getContext('2d') : null;
-  var states = [
-    { c1: [180, 247, 46], c2: [232, 184, 216] },
-    { c1: [255, 77, 0], c2: [83, 91, 242] },
-    { c1: [34, 211, 238], c2: [180, 247, 46] },
-    { c1: [245, 158, 11], c2: [232, 184, 216] },
-    { c1: [236, 72, 153], c2: [99, 102, 241] },
-    { c1: [180, 247, 46], c2: [16, 185, 129] }
-  ];
 
   function lerp(a, b, t){ return a + (b - a) * t; }
 
-  function shapeMask(shapeIdx, nx, ny, time){
-    if(shapeIdx === 0){
-      var inMain = nx >= 0.42 && nx <= 0.96 && ny >= 0.12 && ny <= 0.88;
-      var inTopRightCut = nx > 0.72 && ny < 0.42;
-      var inBottomLeftCut = nx < 0.56 && ny > 0.64;
-      return inMain && !inTopRightCut && !inBottomLeftCut ? 1 : 0.08;
-    }
-    if(shapeIdx === 1){
-      var dist1 = Math.hypot((nx - 0.5) * 1.4, ny - 0.5);
-      return dist1 >= 0.18 && dist1 <= 0.44 ? 1 : 0.08;
-    }
-    if(shapeIdx === 2){
-      var col1 = nx >= 0.10 && nx <= 0.28 && ny >= 0.18 && ny <= 0.84;
-      var col2 = nx >= 0.41 && nx <= 0.59 && ny >= 0.12 && ny <= 0.90;
-      var col3 = nx >= 0.72 && nx <= 0.90 && ny >= 0.22 && ny <= 0.82;
-      return col1 || col2 || col3 ? 1 : 0.08;
-    }
-    if(shapeIdx === 3){
-      var leftCluster = Math.hypot((nx - 0.22) * 1.3, ny - 0.5) < 0.22;
-      var rightCluster = Math.hypot((nx - 0.78) * 1.3, ny - 0.5) < 0.22;
-      var bridge = nx >= 0.22 && nx <= 0.78 && Math.abs(ny - 0.5) < 0.07;
-      return leftCluster || rightCluster || bridge ? 1 : 0.08;
-    }
-    if(shapeIdx === 4){
-      var band = Math.abs((nx - 0.5) * 0.85 + (ny - 0.5)) < 0.22;
-      return band && nx > 0.12 && nx < 0.88 && ny > 0.12 && ny < 0.88 ? 1 : 0.08;
-    }
-    var d = Math.hypot((nx - 0.5) * 1.35, ny - 0.5);
-    return d < 0.36 + Math.sin(time * 2) * 0.03 ? 1 : 0.08;
-  }
-
-  var pointerX = -9999, pointerY = -9999, smoothX = -9999, smoothY = -9999, pointerActive = false;
-
-  if(ctx && !reduced){
-    window.addEventListener('mousemove', function(e){
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-      if(!pointerActive){ smoothX = pointerX; smoothY = pointerY; pointerActive = true; }
-    }, { passive: true });
-    window.addEventListener('mouseleave', function(){ pointerActive = false; });
-  }
-
-  function drawHalftone(time){
+  function drawHalftone(){
     if(!canvas || !ctx) return;
     var w = window.innerWidth;
     var h = window.innerHeight;
@@ -174,60 +121,36 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     }
-    if(pointerActive){
-      smoothX = lerp(smoothX, pointerX, 0.16);
-      smoothY = lerp(smoothY, pointerY, 0.16);
-    }
     ctx.save();
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
 
-    var scaled = scrollProgress * (states.length - 1);
-    var idxA = Math.min(states.length - 1, Math.floor(scaled));
-    var idxB = Math.min(states.length - 1, idxA + 1);
-    var frac = scaled - idxA;
-    var stA = states[idxA], stB = states[idxB];
-    var c1 = [lerp(stA.c1[0], stB.c1[0], frac), lerp(stA.c1[1], stB.c1[1], frac), lerp(stA.c1[2], stB.c1[2], frac)];
-    var c2 = [lerp(stA.c2[0], stB.c2[0], frac), lerp(stA.c2[1], stB.c2[1], frac), lerp(stA.c2[2], stB.c2[2], frac)];
-
+    var c1 = [180, 247, 46];
+    var c2 = [232, 184, 216];
     var cols = w < 640 ? 24 : (w < 1024 ? 34 : 42);
     var rows = w < 640 ? 18 : 24;
     var cellW = w / cols, cellH = h / rows;
-    var cursorRadius = 175;
     var maxRadius = Math.min(cellW, cellH) * 0.36;
 
     for(var r = 0; r < rows; r++){
       for(var c = 0; c < cols; c++){
         var nx = (c + 0.5) / cols;
         var ny = (r + 0.5) / rows;
-        var mask = lerp(shapeMask(idxA, nx, ny, time), shapeMask(idxB, nx, ny, time), frac);
-        var px = nx * w;
-        var py = ny * h;
-        var cursorBoost = 0;
-
-        if(pointerActive){
-          var dx = px - smoothX;
-          var dy = py - smoothY;
-          var dist = Math.hypot(dx, dy);
-          if(dist < cursorRadius && dist > 0.001){
-            cursorBoost = 1 - dist / cursorRadius;
-            var push = cursorBoost * 10;
-            px += (dx / dist) * push;
-            py += (dy / dist) * push;
-          }
-        }
-
-        var wave = 0.5 + 0.5 * Math.sin(nx * 5.0 + ny * 3.2 - time * 1.3);
-        var heat = Math.max(0, Math.min(1, nx * 0.65 + wave * 0.35 - cursorBoost * 0.25));
+        var inMain = nx >= 0.42 && nx <= 0.96 && ny >= 0.12 && ny <= 0.88;
+        var inTopRightCut = nx > 0.72 && ny < 0.42;
+        var inBottomLeftCut = nx < 0.56 && ny > 0.64;
+        var mask = inMain && !inTopRightCut && !inBottomLeftCut ? 1 : 0.08;
+        var wave = 0.5 + 0.5 * Math.sin(nx * 5.0 + ny * 3.2);
+        var heat = Math.max(0, Math.min(1, nx * 0.65 + wave * 0.35));
         var red = Math.round(lerp(c1[0], c2[0], heat));
         var green = Math.round(lerp(c1[1], c2[1], heat));
         var blue = Math.round(lerp(c1[2], c2[2], heat));
-        var radius = maxRadius * lerp(0.16, 0.42 + wave * 0.45, mask) * (1 + cursorBoost * 0.55);
+        var radius = maxRadius * lerp(0.16, 0.42 + wave * 0.45, mask);
 
         ctx.beginPath();
-        ctx.arc(px, py, radius, 0, Math.PI * 2);
-        if(mask > 0.35 || cursorBoost > 0.15){
-          var alpha = Math.min(0.92, 0.25 + mask * 0.55 + cursorBoost * 0.4);
+        ctx.arc(nx * w, ny * h, radius, 0, Math.PI * 2);
+        if(mask > 0.35){
+          var alpha = Math.min(0.92, 0.25 + mask * 0.55);
           ctx.fillStyle = 'rgba(' + red + ',' + green + ',' + blue + ',' + alpha.toFixed(2) + ')';
         } else {
           ctx.fillStyle = 'rgba(58, 44, 53, 0.35)';
@@ -235,45 +158,12 @@
         ctx.fill();
       }
     }
-
-    if(pointerActive){
-      ctx.beginPath();
-      ctx.arc(smoothX, smoothY, 26, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(' + Math.round(c1[0]) + ',' + Math.round(c1[1]) + ',' + Math.round(c1[2]) + ', 0.45)';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
     ctx.restore();
   }
 
-  var frame = null;
-  var lastFrame = 0;
-  var canvasPaused = false;
-  function tick(ts){
-    if(ts - lastFrame >= 33){
-      drawHalftone(ts * 0.001);
-      lastFrame = ts;
-    }
-    frame = requestAnimationFrame(tick);
-  }
-  function startCanvas(){
-    if(ctx && !reduced && !canvasPaused && !document.hidden && frame === null){
-      frame = requestAnimationFrame(tick);
-    }
-  }
-  function stopCanvas(){
-    if(frame !== null){ cancelAnimationFrame(frame); frame = null; }
-  }
   if(ctx){
-    if(reduced){
-      drawHalftone(0);
-      window.addEventListener('resize', function(){ drawHalftone(0); });
-    } else {
-      startCanvas();
-      document.addEventListener('visibilitychange', function(){
-        if(document.hidden) stopCanvas(); else startCanvas();
-      });
-    }
+    drawHalftone();
+    window.addEventListener('resize', drawHalftone);
   }
 
   /* ---------- data-driven donut & domain filter ---------- */
@@ -417,8 +307,6 @@
     overlayContent.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     if(pageEl) pageEl.inert = true;
-    canvasPaused = true;
-    stopCanvas();
     overlayClose.focus();
   }
   function closeOverlay(){
@@ -426,8 +314,6 @@
     overlay.classList.remove('open');
     document.body.style.overflow = '';
     if(pageEl) pageEl.inert = false;
-    canvasPaused = false;
-    startCanvas();
     if(lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
